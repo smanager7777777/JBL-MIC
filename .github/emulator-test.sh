@@ -12,4 +12,6 @@ sleep 4
 adb exec-out screencap -p > emulator-out/real-app.png
 adb logcat -d > emulator-out/logcat.txt
 echo "--- KARAOKE ---"; grep -E "KARAOKE|AndroidRuntime" emulator-out/logcat.txt | tail -60
+# Снимки экрана текстом, чтобы их можно было посмотреть прямо из журнала.
+for f in emulator-out/shots/*.jpg; do echo "SHOT $(basename "$f") $(base64 -w0 "$f")"; done
 grep -q "^OK (" emulator-out/tests.txt

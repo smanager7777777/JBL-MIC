@@ -44,10 +44,16 @@ class ScreenshotTest {
 
     private fun shot(name: String) {
         compose.waitForIdle()
+        save(name)
+    }
+
+    private fun save(name: String) {
         val dir = File(InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null), "shots")
         dir.mkdirs()
         val image = compose.onAllNodes(isRoot()).onFirst().captureToImage().asAndroidBitmap()
-        File(dir, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            .copy(Bitmap.Config.ARGB_8888, false)
+        val small = Bitmap.createScaledBitmap(image, 540, image.height * 540 / image.width, true)
+        File(dir, "$name.jpg").outputStream().use { small.compress(Bitmap.CompressFormat.JPEG, 75, it) }
     }
 
     private fun show(ui: UiModel) = compose.setContent {
@@ -76,9 +82,7 @@ class ScreenshotTest {
         compose.mainClock.autoAdvance = false
         show(UiModel(RunState.Running(am8.title, jbl.title), Settings(), listOf(am8), listOf(jbl), listOf(am8)))
         compose.mainClock.advanceTimeBy(500)
-        val dir = File(InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null), "shots").apply { mkdirs() }
-        val image = compose.onAllNodes(isRoot()).onFirst().captureToImage().asAndroidBitmap()
-        File(dir, "5-running.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        save("5-running")
     }
 
     @Test fun phoneMicNeedsConfirmation() {
