@@ -9,7 +9,9 @@ val keystorePath: String? = System.getenv("SIGNING_KEYSTORE")
 
 android {
     namespace = "com.smanager.karaokemic"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.smanager.karaokemic"
