@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# Ключи подписи никогда не должны попасть в репозиторий
+*.jks
+*.keystore
+*.p12
+*SIGNING_KEY*
